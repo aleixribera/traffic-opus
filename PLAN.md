@@ -1,6 +1,6 @@
 # Plan
 
-The order of work for the loop. The director writes this file; the loop reads it every pass. The vision is `VISION.md`.
+The order of work for the loop. Main writes this file; the loop reads it every pass. The vision is `VISION.md`.
 
 Before any item: anything broken, then Aleix's bugs and complaints (iterate skill, step 2). Once every item below works roughly, the loop takes the weakest review category, leaning to the early game.
 
@@ -10,7 +10,7 @@ Aleix got bored for two reasons: too much waiting, and the same early game over 
 
 1. **Stage saves for testing.** A hidden dev option (a URL flag or a dev menu, not shown to players) opens a real game saved at first steel, at the first tier-3 product, and at late game. The saves are built by playing the real rules (a script is fine), not by forcing towns to grow.
    Check: each of the three opens from the dev option in the browser, its towns are supplied (not "Shrinking"), and it runs at speed 4 for one game day with nothing standing for good.
-2. **Find the boredom.** A fresh tester plays a new game on a random map for 2 to 3 real hours at speed 4. Every few minutes it notes what it is doing and what it is waiting for. It marks the minute the game goes flat and every stretch over 3 minutes with nothing worth doing. The log goes in `docs/boredom-<date>.md`, its findings go into `BACKLOG.md`, and the director promotes them.
+2. **Find the boredom.** A fresh tester plays a new game on a random map for 2 to 3 real hours at speed 4. Every few minutes it notes what it is doing and what it is waiting for. It marks the minute the game goes flat and every stretch over 3 minutes with nothing worth doing. The log goes in `docs/boredom-<date>.md`, its findings go into `BACKLOG.md`, and Main promotes them.
    Check: the log exists, with the boredom minute and a timed list of waits.
 3. **A fresh map each game.** The first-ever game no longer always uses seed 7 (`src/main.ts`, `src/ui/menu.ts`). The first goals still point at real deposits near the home town.
    Check: two fresh browser profiles get different maps, and in each, the first goal's pointer lands on a real deposit.

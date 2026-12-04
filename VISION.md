@@ -1,6 +1,6 @@
 # Kilometre Zero: vision
 
-Aleix owns this page. It changes through talks with the director chat and in no other way. It wins over every other doc; `docs/design.md` describes the systems as built.
+Aleix owns this page. It changes through talks with Main and in no other way. It wins over every other doc; `docs/design.md` describes the systems as built.
 
 ## The game
 
