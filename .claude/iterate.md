@@ -2,17 +2,15 @@
 
 Model: opus, effort medium
 
-Project specifics for the global `iterate` skill. Where this differs from the skill, this wins.
+Project specifics for the global `iterate` skill.
 
 ## Vision and plan
 
 - Vision: `VISION.md` (Aleix's; wins over everything), plus the user's rules in Claude's project memory (`ui-words` rule book `docs/ui-words.md` and the rest in MEMORY.md). `docs/direction.md` is history; `docs/design.md` describes the systems as built.
-- Plan: `PLAN.md` (written by Main): the current stage, its items in order and each item's acceptance check, and the scorecard.
-- Backlog: `BACKLOG.md` (written by the loop): work cut, found or deferred, for Main to promote.
+- Plan: `PLAN.md`.
 
 ## Notes
 
-- `STATE.md` (repo root, cap 8,000 characters): Now, what works, broken, open branches/worktrees, Needs Aleix.
 - Long history stays in memory `loop-state.md`; don't grow it further, STATE.md replaces it.
 
 ## Build
@@ -24,7 +22,7 @@ Project specifics for the global `iterate` skill. Where this differs from the sk
 
 - Long or browser runs go to the test laptop (`remote-test <cmd>`); a small targeted run may go here. E.g. `npx vitest run --project quick tests/a.test.ts tests/b.test.ts` (scenarios: `--project scenarios`; their list is `SCENARIOS` in `vite.config.ts`). Name filter: `-t "roundabout"`; changed files only: `--changed`.
 - To find the files: grep `tests/` for the changed functions **and for the helpers that call them** (e.g. `placeAlong` in `tests/helpers.ts` calls `placedPlan`; `tests/*.scenario.ts` build shared worlds). Missing these turned CI red on v0.0.114.
-- CI (`.github/workflows/ci.yml`, job `test`, eight time-balanced shards) runs quick + scenarios on each push to main: that is the full run. Check it with `gh run list -L 2` on the next pass; red is the next pass's Broken pick. The balance playthrough runs only at a stage gate, in the background.
+- CI (`.github/workflows/ci.yml`, job `test`, eight time-balanced shards) runs quick + scenarios on each push to main: that is the full run. Check it with `gh run list -L 2` on the next pass. The balance playthrough runs only at a stage gate, in the background.
 - Traffic sim changes: also `npm run test:soak` (`tests/latesave.test.ts`, ten days of the late save, ~300 vehicles, ~21-26 min) in the background, once on the final change; not on CI. Its fixture comes from `tools/lategame.build.ts`.
 - Known slow files (shrink when touched): gatecures, gatering, trailers, gatejam, rhythm, forecast, density, junctionflow, deadlock (scenarios).
 
@@ -45,7 +43,6 @@ Project specifics for the global `iterate` skill. Where this differs from the sk
 ## Ship and release
 
 - Every verified step is a release: entry at the top of `CHANGELOG` in `src/changelog.ts` (player words, short), commit on main, annotated tag `v0.0.<n+1>`, `git push origin main <tag>`. Pages deploys from main.
-- Real logic gets one read-only review subagent on the final diff.
 
 ## Feedback
 
